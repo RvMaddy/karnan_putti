@@ -1,0 +1,97 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(135deg, #1e3c72, #f9d423);
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Emoji Animation */
+.emoji-container span {
+    position: absolute;
+    font-size: 25px;
+    bottom: -50px;
+    animation: floatUp 10s linear infinite;
+}
+
+.emoji-container span:nth-child(1){ left:10%; animation-delay:0s;}
+.emoji-container span:nth-child(2){ left:20%; animation-delay:2s;}
+.emoji-container span:nth-child(3){ left:30%; animation-delay:4s;}
+.emoji-container span:nth-child(4){ left:40%; animation-delay:1s;}
+.emoji-container span:nth-child(5){ left:50%; animation-delay:3s;}
+.emoji-container span:nth-child(6){ left:60%; animation-delay:5s;}
+.emoji-container span:nth-child(7){ left:70%; animation-delay:2s;}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* Card */
+.card {
+    width: 90%;
+    max-width: 350px;
+    padding: 25px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+    text-align: center;
+    color: white;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    animation: fadeIn 2s ease-in-out;
+}
+
+.card h1 {
+    color: #ffd700;
+    text-shadow: 0 0 10px #ffcc00;
+}
+
+.card h3 {
+    margin-bottom: 15px;
+}
+
+.message {
+    margin-bottom: 20px;
+}
+
+/* Button */
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background: #ffd700;
+    color: #1e3c72;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+/* Hidden Message */
+.hidden {
+    display: none;
+    margin-top: 15px;
+    animation: pop 1s ease-in-out forwards;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes pop {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
